@@ -18,7 +18,7 @@
     <div class="streak-pill" id="streakDisplay">🔥 วินัยต่อเนื่อง: 0 วัน</div>
   </header>
 
-  <!-- พื้นที่เนื้อหาหลัก 2 คอลัมน์ -->
+  <!-- พื้นที่เนื้อหาหลัก 3 คอลัมน์ -->
   <main class="main-layout">
     <!-- คอลัมน์ซ้าย: นาฬิกา + สรุปผล + ตัวจับเวลา -->
     <aside class="sidebar">
@@ -82,7 +82,7 @@
       </div>
     </aside>
 
-    <!-- คอลัมน์ขวา: ตารางวินัย & กฎของฉัน -->
+    <!-- คอลัมน์กลาง: ตารางวินัย & กฎของฉัน -->
     <section class="workspace">
       <div class="workspace-header">
         <h2>ตารางวินัย &amp; กฎของฉัน</h2>
@@ -105,6 +105,78 @@
 
       <ul id="taskList"></ul>
     </section>
+
+    <!-- คอลัมน์ขวา: ผู้ช่วยตัวการ์ตูน -->
+    <aside class="character-panel">
+      <div class="character-card">
+        <div class="character-top">
+          <span class="character-title">ผู้ช่วยวินัย</span>
+          <span class="character-mood-badge" id="characterMoodBadge">ยอดแย่</span>
+        </div>
+
+        <label class="character-dropzone" id="characterDropzone" for="characterImageInput" title="คลิกเพื่อเลือกรูปตัวการ์ตูน">
+          <img id="characterImage" class="character-img hidden" alt="รูปตัวการ์ตูน" />
+          <div class="character-placeholder" id="characterPlaceholder">
+            <span class="plus-icon">+</span>
+            <span class="plus-text">เพิ่มรูปการ์ตูน</span>
+            <span class="plus-sub">ระดับ: <strong id="currentSlotLabel">ยอดแย่</strong></span>
+          </div>
+        </label>
+        <input type="file" id="characterImageInput" accept="image/*" hidden />
+
+        <div class="speech-box">
+          <p class="speech-text" id="characterSpeech">ยอดแย่</p>
+          <div class="speech-progress" id="characterScoreText">ทำสำเร็จ 0 / เป้า 5 (ตาราง 0 ข้อ)</div>
+        </div>
+
+        <div class="tier-picker">
+          <button type="button" class="tier-btn" data-tier="great" id="tierBtn-great" onclick="selectCharacterTier('great')">ดีเยี่ยม</button>
+          <button type="button" class="tier-btn" data-tier="okay" id="tierBtn-okay" onclick="selectCharacterTier('okay')">โอเค</button>
+          <button type="button" class="tier-btn active" data-tier="bad" id="tierBtn-bad" onclick="selectCharacterTier('bad')">ยอดแย่</button>
+        </div>
+
+        <div class="character-actions">
+          <button type="button" class="change-img-btn" onclick="document.getElementById('characterImageInput').click()">
+            + เปลี่ยนรูประดับนี้
+          </button>
+          <button type="button" class="remove-img-btn" onclick="removeCharacterImage()">
+            ลบรูป
+          </button>
+        </div>
+
+        <!-- ตั้งค่าเกณฑ์จำนวนข้อสำหรับแต่ละระดับ -->
+        <div class="threshold-box">
+          <div class="threshold-header">
+            <span>ตั้งค่าเกณฑ์จำนวนข้อ</span>
+            <button type="button" class="sync-total-btn" onclick="syncGoalToTotalTasks()" title="ตั้งเกณฑ์ดีเยี่ยมตามจำนวนรายการทั้งหมดในตาราง">
+              ตามตาราง
+            </button>
+          </div>
+
+          <div class="threshold-grid">
+            <label class="threshold-item">
+              <span>เป้าอ้างอิง</span>
+              <input type="number" id="goalTargetInput" min="1" max="99" value="5" onchange="updateCharacterThresholds()" oninput="updateCharacterThresholds()" />
+            </label>
+
+            <label class="threshold-item">
+              <span>ดีเยี่ยม (≥)</span>
+              <input type="number" id="greatReqInput" min="1" max="99" value="5" onchange="updateCharacterThresholds()" oninput="updateCharacterThresholds()" />
+            </label>
+
+            <label class="threshold-item">
+              <span>โอเค (≥)</span>
+              <input type="number" id="okayReqInput" min="1" max="99" value="3" onchange="updateCharacterThresholds()" oninput="updateCharacterThresholds()" />
+            </label>
+
+            <label class="threshold-item">
+              <span>ยอดแย่ (≤)</span>
+              <input type="number" id="badMaxInput" min="0" max="99" value="0" onchange="updateCharacterThresholds()" oninput="updateCharacterThresholds()" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </aside>
   </main>
 
   <!-- แถบด้านล่างของเว็บ -->
