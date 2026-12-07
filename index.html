@@ -4,204 +4,114 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>เว็บสร้างวินัยของฉัน</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: sans-serif;
-    }
-    body {
-      background-color: #eef2f7;
-      color: #1e293b;
-      margin: 0;
-      padding: 24px;
-    }
-    .container {
-      max-width: 620px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-    }
-    .clock-box {
-      background: linear-gradient(135deg, #1d4ed8, #0284c7);
-      color: #ffffff;
-      padding: 20px;
-      text-align: center;
-    }
-    .clock-time {
-      font-size: 34px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-    .clock-date {
-      font-size: 14px;
-      color: #e0f2fe;
-      margin-top: 4px;
-    }
-    .content {
-      padding: 20px;
-    }
-    h2 {
-      font-size: 18px;
-      color: #0f172a;
-      margin: 0 0 14px 0;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .form-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    input[type="time"],
-    input[type="text"] {
-      padding: 9px 10px;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      font-size: 14px;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
-    input[type="time"]:focus,
-    input[type="text"]:focus {
-      outline: none;
-      border-color: #2563eb;
-      background-color: #ffffff;
-    }
-    input[type="text"] {
-      flex: 1;
-      min-width: 180px;
-    }
-    button {
-      padding: 9px 16px;
-      border: none;
-      border-radius: 6px;
-      background-color: #2563eb;
-      color: #ffffff;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-    }
-    button:hover {
-      background-color: #1d4ed8;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #2563eb;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-    li.done {
-      background-color: #f0fdf4;
-      border-color: #bbf7d0;
-      border-left-color: #16a34a;
-    }
-    li.done span {
-      text-decoration: line-through;
-      color: #64748b;
-    }
-    .del-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-      background-color: #dc2626;
-    }
-    .del-btn:hover {
-      background-color: #b91c1c;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <!-- 1. นาฬิกาเวลาจริง -->
-    <div class="clock-box">
-      <div class="clock-time" id="clockTime">00:00:00</div>
-      <div class="clock-date" id="clockDate">กำลังโหลดวันที่...</div>
-    </div>
 
-    <div class="content">
-      <h2>ตารางวินัย & กฎของฉัน</h2>
+  <!-- แถบเมนูด้านบน -->
+  <header class="navbar">
+    <div class="navbar-brand">เว็บสร้างวินัยของฉัน</div>
+    <nav class="nav-links">
+      <a class="nav-link active" href="index.html">หน้าหลักวันนี้</a>
+      <a class="nav-link" href="rules.html">กฎระเบียบ</a>
+    </nav>
+    <div class="streak-pill" id="streakDisplay">🔥 วินัยต่อเนื่อง: 0 วัน</div>
+  </header>
 
-      <!-- 2. ช่องเพิ่มตาราง/กฎ -->
-      <div class="form-row">
-        <input type="time" id="timeInput" />
-        <input type="text" id="taskInput" placeholder="พิมพ์สิ่งที่ต้องทำหรือกฎ..." />
-        <button onclick="addTask()">เพิ่ม</button>
+  <!-- พื้นที่เนื้อหาหลัก 2 คอลัมน์ -->
+  <main class="main-layout">
+    <!-- คอลัมน์ซ้าย: นาฬิกา + สรุปผล + ตัวจับเวลา -->
+    <aside class="sidebar">
+      <div class="clock-box">
+        <div class="clock-label">เวลาปัจจุบัน</div>
+        <div class="clock-time" id="clockTime">00:00:00</div>
+        <div class="clock-date" id="clockDate">กำลังโหลดวันที่...</div>
       </div>
 
-      <!-- 3. รายการที่บันทึกไว้ -->
+      <div class="side-card">
+        <h3>
+          <span>สรุปวินัยวันนี้</span>
+          <span class="percent-badge" id="percentBadge">0%</span>
+        </h3>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="stat-row">
+          <span>รายการทั้งหมด</span>
+          <span class="stat-num" id="totalCount">0</span>
+        </div>
+        <div class="stat-row">
+          <span>ทำสำเร็จแล้ว</span>
+          <span class="stat-num green" id="doneCount">0</span>
+        </div>
+        <div class="stat-row">
+          <span>คงเหลือ</span>
+          <span class="stat-num" id="remainCount">0</span>
+        </div>
+        <div class="action-stack">
+          <button class="streak-btn" onclick="completeDayStreak()">✓ บันทึกว่าวันนี้ทำสำเร็จ (+1 วัน)</button>
+          <button class="reset-day-btn" onclick="resetDailyChecks()">เริ่มวันใหม่ (ล้างติ๊กถูก)</button>
+          <button class="clear-done-btn" onclick="clearCompleted()">ลบรายการที่ทำเสร็จแล้ว</button>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>
+          <span>จับเวลาตามใจ</span>
+        </h3>
+        <div class="timer-display" id="focusTimer">00:00:00</div>
+        <div class="custom-time-grid">
+          <div class="time-unit-box">
+            <label for="hourInput">ชั่วโมง</label>
+            <input type="number" id="hourInput" min="0" max="99" value="0" onchange="syncCustomTimer()" oninput="syncCustomTimer()" />
+          </div>
+          <div class="time-unit-box">
+            <label for="minInput">นาที</label>
+            <input type="number" id="minInput" min="0" max="59" value="1" onchange="syncCustomTimer()" oninput="syncCustomTimer()" />
+          </div>
+          <div class="time-unit-box">
+            <label for="secInput">วินาที</label>
+            <input type="number" id="secInput" min="0" max="59" value="0" onchange="syncCustomTimer()" oninput="syncCustomTimer()" />
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="timer-btn start" onclick="startFocus()">เริ่ม</button>
+          <button class="timer-btn" onclick="pauseFocus()">พัก</button>
+          <button class="timer-btn" onclick="resetFocus()">รีเซ็ต</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- คอลัมน์ขวา: ตารางวินัย & กฎของฉัน -->
+    <section class="workspace">
+      <div class="workspace-header">
+        <h2>ตารางวินัย &amp; กฎของฉัน</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" id="filter-all" onclick="setFilter('all')">ทั้งหมด</button>
+          <button class="filter-btn" id="filter-schedule" onclick="setFilter('schedule')">ตารางเวลา</button>
+          <button class="filter-btn" id="filter-rule" onclick="setFilter('rule')">กฎเหล็ก</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <select id="typeInput">
+          <option value="schedule">ตารางเวลา</option>
+          <option value="rule">กฎเหล็ก</option>
+        </select>
+        <input type="time" id="timeInput" />
+        <input type="text" id="taskInput" placeholder="พิมพ์สิ่งที่ต้องทำหรือกฎส่วนตัว..." onkeydown="if(event.key==='Enter') addTask()" />
+        <button class="add-btn" onclick="addTask()">+ เพิ่มรายการ</button>
+      </div>
+
       <ul id="taskList"></ul>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <script>
-    // ระบบนาฬิกาเวลาจริง
-    function updateClock() {
-      const now = new Date();
-      document.getElementById("clockTime").textContent = now.toLocaleTimeString("th-TH");
-      document.getElementById("clockDate").textContent = now.toLocaleDateString("th-TH", {
-        weekday: "long", year: "numeric", month: "long", day: "numeric"
-      });
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+  <!-- แถบด้านล่างของเว็บ -->
+  <footer class="footer">
+    บันทึกข้อมูลอัตโนมัติในเบราว์เซอร์ของคุณ &bull; เว็บสร้างวินัยส่วนตัว
+  </footer>
 
-    // ระบบเก็บข้อมูลตารางในเครื่อง (localStorage)
-    let tasks = JSON.parse(localStorage.getItem("myDisciplineTasks")) || [];
-
-    function saveAndRender() {
-      localStorage.setItem("myDisciplineTasks", JSON.stringify(tasks));
-      const list = document.getElementById("taskList");
-      list.innerHTML = "";
-
-      tasks.forEach((item, index) => {
-        const li = document.createElement("li");
-        if (item.done) li.classList.add("done");
-
-        li.innerHTML = `
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-            <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleDone(${index})" />
-            <span><strong>${item.time || "--:--"}</strong> : ${item.text}</span>
-          </label>
-          <button class="del-btn" onclick="deleteTask(${index})">ลบ</button>
-        `;
-        list.appendChild(li);
-      });
-    }
-
-    function addTask() {
-      const time = document.getElementById("timeInput").value;
-      const text = document.getElementById("taskInput").value.trim();
-      if (!text) return alert("กรุณาพิมพ์รายการก่อนครับ");
-
-      tasks.push({ time, text, done: false });
-      document.getElementById("taskInput").value = "";
-      saveAndRender();
-    }
-
-    function toggleDone(index) {
-      tasks[index].done = !tasks[index].done;
-      saveAndRender();
-    }
-
-    function deleteTask(index) {
-      tasks.splice(index, 1);
-      saveAndRender();
-    }
-
-    saveAndRender();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
